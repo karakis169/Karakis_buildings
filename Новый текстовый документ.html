@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Київ Каракіса — Архітектура. Пам’ять. Спадщина.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #eceef2;
+      --bg-card: #ffffff;
+      --bg-nav: #24262b;
+      --accent: #6c63ff;
+      --accent-hover: #554ce0;
+      --text-dark: #1d1f24;
+      --text-muted: #666b75;
+      --border: #dcdfe6;
+      --status-good: #1f7a4c;
+      --status-warn: #b86b00;
+      --status-lost: #a62639;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Верхня навігаційна панель (як у прикладі галереї) */
+    header {
+      background-color: var(--bg-nav);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 4px solid var(--accent);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #4a4d55 transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      white-space: nowrap;
+      padding: 12px 0;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #d8dce3;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Головний банер */
+    .hero {
+      background: linear-gradient(135deg, rgba(28, 30, 36, 0.88), rgba(45, 48, 58, 0.82)),
+                  url('https://images.unsplash.com/photo-1561542320-9a18cd340469?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #ffffff;
+      padding: 72px 24px;
+      text-align: left;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 300;
+      color: #d4d8e1;
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 14.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Основний контейнер */
+    main {
+      max-width: 1120px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+    }
+
+    /* Інформаційний блок (як у прикладі для МАН) */
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .info-box h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .info-box p {
+      color: #3a3f4a;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .info-box .motto {
+      margin-top: 12px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    /* Список карток будівель (формат галереї: фото зліва + заголовок справа) */
+    .gallery-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-image-wrap {
+      background: #e2e4e8;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .card-image-wrap img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border: 5px solid #d4af37; /* Делікатна «рамка» як у прикладі галереї */
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+      display: block;
+    }
+
+    .card-content {
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-meta-top {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 600;
+      color: #111318;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .card-desc {
+      color: #454a54;
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid #eceef2;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge.good { background: #e6f5ec; color: var(--status-good); }
+    .badge.warn { background: #fff3e0; color: var(--status-warn); }
+    .badge.lost { background: #fbe9ec; color: var(--status-lost); }
+
+    .read-more {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    /* Окрема сторінка будівлі (відкривається при кліку) */
+    #detail-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: #f5f6f9;
+    }
+
+    .detail-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .detail-header {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-image {
+      background: #e2e4e8;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-image img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border: 6px solid #d4af37;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .detail-summary {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .detail-summary h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin: 8px 0 16px;
+      line-height: 1.2;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .meta-item {
+      background: #f6f7fa;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .detail-body {
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .detail-section h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .detail-section p {
+      color: #3a3f4a;
+      font-size: 0.96rem;
+    }
+
+    /* Блок фотофіксації на сторінці будівлі */
+    .monitoring-box {
+      grid-column: 1 / -1;
+      background: #f8f9fc;
+      border: 1px dashed #b9c0d0;
+      padding: 22px 24px;
+      border-radius: 8px;
+    }
+
+    .monitoring-box h3 {
+      border: none;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .monitoring-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .monitoring-form input,
+    .monitoring-form select,
+    .monitoring-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd1de;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .gallery-card,
+      .detail-header,
+      .detail-body,
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-image-wrap {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхня панель навігації (клік відкриває окрему сторінку будівлі) -->
+  <header>
+    <div class="nav-container">
+      <ul class="nav-links" id="top-nav">
+        <li><button class="nav-btn active" onclick="showHome()">Головна сторінка</button></li>
+        <!-- Інші кнопки додаються автоматично через JavaScript -->
+      </ul>
+    </div>
+  </header>
+
+  <!-- Головна сторінка -->
+  <div id="home-view">
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Київ Каракіса:<br>архітектура, пам’ять, спадщина</h1>
+        <p class="subtitle">
+          Інтерактивний мистецтвознавчий маршрут дев’ятьма архітектурними зупинками видатного українського архітектора Йосипа Каракіса.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" target="_blank" href="https://www.google.com/maps/dir/?api=1&hl=uk&travelmode=walking&origin=Volodymyrska%20St%202%2C%20Kyiv&destination=50.4435%2C30.54693&waypoints=Striletska%20St%2012%2C%20Kyiv%7CHeorhiivskyi%20Ln%202%2C%20Kyiv%7CZolotovoritska%20St%202%2C%20Kyiv%7CArkhitektora%20Horodetskoho%20St%201%2C%20Kyiv%7CInstytutska%20St%2015%2C%20Kyiv%7CHrushevskoho%20St%203%2C%20Kyiv%7CHrushevskoho%20St%2030/1%2C%20Kyiv">
+            🗺️ Відкрити маршрут у Google Картах
+          </a>
+          <button class="btn-outline" onclick="openBuilding(0)">
+            Почати з 1-ї зупинки →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <div class="info-box">
+        <h2>Про дослідницький проєкт (МАН)</h2>
+        <p><strong>Напрям:</strong> Інтерактивний мистецтвознавчий маршрут «Київ Каракіса» — поєднання популяризації культурної спадщини та громадського моніторингу її стану.</p>
+        <p>Київ — місто, в архітектурному просторі якого збереглася значна частина творчої спадщини Йосипа Каракіса. Дев’ять архітектурних зупинок — це дев’ять історій про творчість, новаторство, мистецькі пошуки та відповідальність за збереження історичної пам’яті.</p>
+        <p class="motto">Досліджуймо. Фіксуймо. Зберігаймо.</p>
+      </div>
+
+      <div class="gallery-list" id="gallery-list">
+        <!-- Картки будівель рендеряться через JS -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Окрема сторінка для кожної будівлі -->
+  <main id="detail-view">
+    <button class="back-btn" onclick="showHome()">← Повернутися на головну сторінку</button>
+    <div id="detail-content"></div>
+  </main>
+
+  <footer>
+    Інтерактивний маршрут «Київ Каракіса» · 9 архітектурних зупинок · Матеріали дослідницького проєкту
+  </footer>
+
+  <script>
+    const buildings = [
+      {
+        id: 1,
+        navTitle: "1. Художня школа",
+        address: "вул. Володимирська, 2",
+        title: "Будівля художньої школи (НМІУ)",
+        years: "1937–1939",
+        style: "Неокласика з рисами ар-деко",
+        statusText: "Пам’ятка архітектури",
+        statusClass: "good",
+        condition: "Функція змінена з 1944 р.; автентична композиція збережена",
+        image: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=900&q=80",
+        description: "Споруду звели як першу в республіці художню середню школу; у травні 1944 року її передали історичному музею. Каракіс заперечував проти будівництва на Старокиївській горі, бо це заповідна територія з рештками давніх фундаментів, і зрештою зберіг їх, хоч школу тут таки збудували. Сходи й підпірна стіна з ліхтарями від Володимирської вулиці перетворюють навчальний заклад на урочистий вхід до найдавнішої частини міста.",
+        significance: "Єдина в маршруті споруда, задумана саме для навчання образотворчого мистецтва: архітектор-живописець проєктує дім для майбутніх художників. Водночас це приклад пам’яткоохоронної позиції Й. Каракіса задовго до появи сучасного законодавства."
+      },
+      {
+        id: 2,
+        navTitle: "2. Стрілецька, 12",
+        address: "вул. Стрілецька, 12",
+        title: "Житловий будинок на Стрілецькій",
+        years: "1939–1940",
+        style: "Стримана неокласика пізніх 1930-х",
+        statusText: "Житловий будинок",
+        statusClass: "good",
+        condition: "Збережено, використовується",
+        image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
+        description: "Один із групи житлових будинків на Стрілецькій (№ 12, 14, 16), які Енциклопедія Сучасної України датує 1940 роком. Будинок вписаний у щільну дореволюційну забудову Старого Києва без розриву масштабу вулиці.",
+        significance: "Показує, як архітектор працював у сформованому історичному середовищі: новий об’єм підпорядкований висоті й ритму сусідніх кам’яниць."
+      },
+      {
+        id: 3,
+        navTitle: "3. Георгіївський, 2",
+        address: "Георгіївський провулок, 2",
+        title: "Житловий будинок військового округу",
+        years: "1937",
+        style: "Ар-деко з переходом до неокласики",
+        statusText: "Межі пам’ятки археології",
+        statusClass: "warn",
+        condition: "Роботи на ділянці потребують археологічного нагляду",
+        image: "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=900&q=80",
+        description: "Будинок для командного складу Київського військового округу постав на місці зруйнованої Георгіївської церкви; її фундаменти облікуються як пам’ятка археології національного значення. Фасад замикає перспективу Золотоворітської вулиці, тож будинок працює як містобудівний акцент кварталу між Софійським собором і Золотими воротами.",
+        significance: "Найгостріший приклад суперечності доби: архітектор створює вдалу міську композицію там, де влада знищила храм. Сьогодні будь-які роботи на ділянці потребують археологічного нагляду."
+      },
+      {
+        id: 4,
+        navTitle: "4. Золотоворітська, 2",
+        address: "вул. Золотоворітська, 2",
+        title: "Будинок для вищого командного складу",
+        years: "1936",
+        style: "Ар-деко",
+        statusText: "Житловий будинок",
+        statusClass: "good",
+        condition: "Збережено, використовується",
+        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
+        description: "Наріжний будинок біля Володимирської вулиці з виразно оформленим кутом. Разом із будинком у Георгіївському провулку утворює пару «військових» житлових адрес Й. Каракіса в історичному центрі.",
+        significance: "Демонструє ар-деко як мову представницького житла середини 1930-х: подрібнений декор, тяга до симетрії, але ще модерністське членування об’ємів."
+      },
+      {
+        id: 5,
+        navTitle: "5. Музична школа",
+        address: "район вул. Архітектора Городецького",
+        title: "Музична школа й концертна зала консерваторії",
+        years: "1935–1937",
+        style: "Втрачена пам’ятка",
+        statusText: "Втрачено (24.09.1941)",
+        statusClass: "lost",
+        condition: "Знищено вибухами 24 вересня 1941 року",
+        image: "https://images.unsplash.com/photo-1507838153414-b4b713384a76?auto=format&fit=crop&w=900&q=80",
+        description: "До старого корпусу консерваторії Й. Каракіс прибудував велике приміщення для музичної школи з концертною залою. Музичний провулок, що вів від Прорізної до Хрещатика, знищили вибухи 24 вересня 1941 року; провулок більше не відновлювали.",
+        significance: "Найпряміший зв’язок архітектора з музикою: зала для концертів і класи для юних музикантів. Втрачену споруду можна пояснити на місці лише інформаційною табличкою чи QR-кодом, тож ця зупинка повертає її в пам’ять міста."
+      },
+      {
+        id: 6,
+        navTitle: "6. Інститутська, 15/5",
+        address: "вул. Інститутська, 15 / 5",
+        title: "Житловий будинок УВО",
+        years: "1934–1937",
+        style: "Ар-деко",
+        statusText: "Потребує уваги (надбудова)",
+        statusClass: "warn",
+        condition: "Надбудова двох поверхів у 2000-х рр.",
+        image: "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=900&q=80",
+        description: "Наріжна композиція на перехресті з Шовковичною робить будинок орієнтиром для руху вгору від Майдану Незалежності. Будинок відтворюють майже в усіх путівниках разом із комплексом на вулиці Івана Мазепи. У 2000-х роках його надбудували двома поверхами.",
+        significance: "Надбудова є предметом наукової дискусії: одні дослідники вважають, що вона зіпсувала пропорції пам’ятки, інші — що виконана досить коректно і зі збереженням стилю. Це приклад для обговорення автентичності модерністської спадщини."
+      },
+      {
+        id: 7,
+        navTitle: "7. Ресторан «Динамо»",
+        address: "вул. М. Грушевського, 3",
+        title: "Ресторан «Динамо»",
+        years: "1932–1934",
+        style: "Конструктивізм",
+        statusText: "Інтер’єри змінено",
+        statusClass: "warn",
+        condition: "Інтер’єри змінено у 1990-х рр.; спроба знесення 2007 р.",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+        description: "П’ятиповерхова Т-подібна в плані споруда із заскленим еркером на головному фасаді. Фасади поєднують три кольори й фактури: сірий граніт, жовту цеглу та темно-сіру штукатурку. У 1936 році в головній залі обвалилася стеля через конструктивні зміни, внесені всупереч позиції архітекторів; Й. Каракіса заарештували, але через тиждень звільнили.",
+        significance: "Тут уперше повною мірою виявилося зацікавлення архітектора колористикою та синтезом мистецтв. Спроба знести будівлю 2007 року не вдалася, але інтер’єри оригіналу не зберегли."
+      },
+      {
+        id: 8,
+        navTitle: "8. Будинок офіцерів",
+        address: "вул. М. Грушевського, 30 / 1",
+        title: "Будинок Червоної армії і флоту (ЦБО ЗСУ)",
+        years: "1931–1933",
+        style: "Неокласика",
+        statusText: "Пам’ятка місцевого значення",
+        statusClass: "good",
+        condition: "Стан інтер’єрів потребує дослідження",
+        image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80",
+        description: "Перша самостійна велика робота асистента Київського інженерно-будівельного інституту: добудова наявної будівлі, яка перетворила її на представницький культурний центр. Споруда стоїть над дніпровським схилом, а колонада і горизонтальний об’єм формують силует Печерська з боку річки.",
+        significance: "Після успіху цієї будівлі Й. Каракіс став одним із найзатребуваніших архітекторів нової столиці."
+      },
+      {
+        id: 9,
+        navTitle: "9. «Будинок-літак»",
+        address: "вул. Івана Мазепи, 3",
+        title: "Житловий комплекс УВО «будинок-літак»",
+        years: "1934–1940",
+        style: "Ар-деко (перехід від авангарду)",
+        statusText: "Пам’ятка місцевого значення",
+        statusClass: "good",
+        condition: "Незаконні вивіски (25 демонтовано у 2024 р.)",
+        image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=80",
+        description: "Ансамбль із вигнутої багатоповерхівки з десятиповерховою центральною вежею (у пресі 1938 року — «київський хмарочос») і дитячого садка заводу «Арсенал» на схилі. Утоплені в стіну колони-труби нагадують прийоми Ле Корбюзьє, хоча прохід між ними згодом заклали.",
+        significance: "Найвиразніше втілення переходу від авангарду до «сталінського» стилю. У 2024 році з фасадів демонтували 25 незаконних рекламних вивісок — приклад того, що догляд за пам’яткою починається з простих дій."
+      }
+    ];
+
+    const topNav = document.getElementById('top-nav');
+    const galleryList = document.getElementById('gallery-list');
+    const homeView = document.getElementById('home-view');
+    const detailView = document.getElementById('detail-view');
+    const detailContent = document.getElementById('detail-content');
+
+    // Генеруємо кнопки у верхньому меню та картки на головній
+    buildings.forEach((b, index) => {
+      // Кнопка в шапці
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.className = 'nav-btn';
+      btn.id = `nav-btn-${index}`;
+      btn.textContent = b.navTitle;
+      btn.onclick = () => openBuilding(index);
+      li.appendChild(btn);
+      topNav.appendChild(li);
+
+      // Картка на головній сторінці (стиль як у прикладі галереї)
+      const card = document.createElement('article');
+      card.className = 'gallery-card';
+      card.onclick = () => openBuilding(index);
+      card.innerHTML = `
+        <div class="card-image-wrap">
+          <img src="${b.image}" alt="${b.title}" loading="lazy" />
+        </div>
+        <div class="card-content">
+          <div class="card-meta-top">${b.address} · ${b.years}</div>
+          <h3 class="card-title">${b.title}</h3>
+          <p class="card-desc">${b.description}</p>
+          <div class="card-footer">
+            <span class="badge ${b.statusClass}">${b.statusText}</span>
+            <span class="read-more">Відкрити сторінку об’єкта →</span>
+          </div>
+        </div>
+      `;
+      galleryList.appendChild(card);
+    });
+
+    function setActiveNav(activeIndex) {
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      if (activeIndex === -1) {
+        topNav.querySelector('button').classList.add('active');
+      } else {
+        document.getElementById(`nav-btn-${activeIndex}`).classList.add('active');
+      }
+    }
+
+    function showHome() {
+      homeView.style.display = 'block';
+      detailView.style.display = 'none';
+      setActiveNav(-1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openBuilding(index) {
+      const b = buildings[index];
+      homeView.style.display = 'none';
+      detailView.style.display = 'block';
+      setActiveNav(index);
+
+      detailContent.innerHTML = `
+        <div class="detail-card">
+          <div class="detail-header">
+            <div class="detail-image">
+              <img src="${b.image}" alt="${b.title}" />
+            </div>
+            <div class="detail-summary">
+              <span class="badge ${b.statusClass}" style="align-self: flex-start;">${b.statusText}</span>
+              <h2>${b.title}</h2>
+              <div class="meta-grid">
+                <div class="meta-item"><span>Адреса</span><strong>${b.address}</strong></div>
+                <div class="meta-item"><span>Роки спорудження</span><strong>${b.years}</strong></div>
+                <div class="meta-item"><span>Стильова належність</span><strong>${b.style}</strong></div>
+                <div class="meta-item"><span>Сучасний стан</span><strong>${b.condition}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-body">
+            <div class="detail-section">
+              <h3>Мистецтвознавчий опис</h3>
+              <p>${b.description}</p>
+            </div>
+            <div class="detail-section">
+              <h3>Значення для образу міста</h3>
+              <p>${b.significance}</p>
+            </div>
+
+            <div class="monitoring-box">
+              <h3>📷 Громадська фотофіксація та моніторинг стану</h3>
+              <p style="font-size: 0.92rem; color: #555b66;">Додайте власне спостереження за станом споруди (зміни фасаду, вивіски, заміна вікон, наявність інформаційної таблички).</p>
+              <form class="monitoring-form" onsubmit="event.preventDefault(); alert('Спостереження за об’єктом «${b.title}» зафіксовано (демо-режим)!');">
+                <input type="date" required />
+                <select required>
+                  <option value="">Оцінка стану...</option>
+                  <option>Добрий</option>
+                  <option>Задовільний</option>
+                  <option>Потребує уваги</option>
+                  <option>Аварійний</option>
+                  <option>Втрачено</option>
+                </select>
+                <input type="text" placeholder="Коментар (вивіски, вікна, табличка)" required />
+                <button type="submit" class="btn-primary" style="justify-content:center;">Зберегти спостереження</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
